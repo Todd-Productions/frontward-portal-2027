@@ -27,6 +27,9 @@ export default function AdminDashboard() {
             activeView={activeView}
             onViewChange={setActiveView}
           />
+          <p className="mt-3 text-sm font-bold text-indigo-600">
+  Current view: {activeView}
+</p>
         </div>
 
         {/* Admin Dashboard */}
