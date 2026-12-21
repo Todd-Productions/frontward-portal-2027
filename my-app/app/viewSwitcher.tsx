@@ -10,14 +10,14 @@ export default function ViewSwitcher({
   onViewChange,
 }: ViewSwitcherProps) {
   return (
-    <div className="inline-flex rounded-xl bg-[#E9EAEC] p-1">
+    <div className="inline-flex rounded-xl bg-gray-200 p-1">
       <button
         type="button"
         onClick={() => onViewChange("admin")}
-        className={`rounded-lg px-5 py-3 text-sm font-medium transition ${
+        className={`rounded-lg px-5 py-3 ${
           activeView === "admin"
-            ? "bg-white text-gray-900 shadow-sm"
-            : "text-gray-500 hover:text-gray-900"
+            ? "bg-white font-bold text-black shadow"
+            : "text-gray-500"
         }`}
       >
         Admin view
@@ -26,10 +26,10 @@ export default function ViewSwitcher({
       <button
         type="button"
         onClick={() => onViewChange("client")}
-        className={`rounded-lg px-5 py-3 text-sm font-medium transition ${
+        className={`rounded-lg px-5 py-3 ${
           activeView === "client"
-            ? "bg-white text-gray-900 shadow-sm"
-            : "text-gray-500 hover:text-gray-900"
+            ? "bg-white font-bold text-black shadow"
+            : "text-gray-500"
         }`}
       >
         Client view
