@@ -1,4 +1,4 @@
-import Link from "next/link";
+
 import AdminSidebar from "@/src/components/admin/adminsidebar";
 import DashboardHeader from "@/src/components/admin/dashboardheader";
 import StatsCard from "@/src/components/admin/statscard";
@@ -13,22 +13,6 @@ export default function AdminDashboard() {
       <AdminSidebar />
 
       <main className="flex-1 p-10">
-        {/* Admin and Client View Buttons */}
-<div className="mb-8 inline-flex rounded-xl bg-[#E9EAEC] p-1">
-  <Link
-    href="/admin/dashboard"
-    className="rounded-lg bg-white px-5 py-3 text-sm font-semibold text-gray-900 shadow-sm"
-  >
-    Admin view
-  </Link>
-
-  <Link
-    href="/client/dashboard"
-    className="rounded-lg px-5 py-3 text-sm font-medium text-gray-500 hover:text-gray-900"
-  >
-    Client view
-  </Link>
-</div>
         <DashboardHeader />
 
         <div className="grid grid-cols-4 gap-6">
