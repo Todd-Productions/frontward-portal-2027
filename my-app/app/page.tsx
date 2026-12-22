@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -11,33 +10,36 @@ import NeedsAttention from "@/src/components/admin/attention";
 import RecentClients from "@/src/components/admin/recentclient";
 import ViewSwitcher from "./viewSwitcher";
 
+type DashboardView = "admin" | "client";
 
 export default function AdminDashboard() {
   const [activeView, setActiveView] =
-    useState<"admin" | "client">("admin");
+    useState<DashboardView>("admin");
 
   return (
     <div className="flex min-h-screen bg-[#F7F8FC]">
       <AdminSidebar />
 
       <main className="min-w-0 flex-1 p-6 lg:p-10">
-        {/* Admin and Client View Switcher */}
+        {/* Dashboard View Switcher */}
         <div className="mb-8">
           <ViewSwitcher
             activeView={activeView}
             onViewChange={setActiveView}
           />
-          <p className="mt-3 text-sm font-bold text-indigo-600">
-  Current view: {activeView}
-</p>
+
+          {/* Temporary test indicator */}
+          <p className="mt-3 text-sm font-semibold text-indigo-600">
+            Current view: {activeView}
+          </p>
         </div>
 
-        {/* Admin Dashboard */}
         {activeView === "admin" ? (
           <>
+            {/* Admin Dashboard Header */}
             <DashboardHeader />
 
-            {/* Statistics Cards */}
+            {/* Admin Statistics */}
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
               <StatsCard
                 title="Monthly recurring revenue"
@@ -64,9 +66,20 @@ export default function AdminDashboard() {
               />
             </div>
 
-            {/* Revenue Section */}
+            {/* Revenue and Attention */}
+            <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-3">
+              <div className="min-w-0 xl:col-span-2">
+                <RevenueChart />
+              </div>
+
+              <div className="min-w-0">
+                <NeedsAttention />
+              </div>
+            </div>
+
+            {/* Recent Clients */}
             <div className="mt-8">
-              <RevenueChart />
+              <RecentClients />
             </div>
           </>
         ) : (
@@ -107,7 +120,7 @@ export default function AdminDashboard() {
               />
             </div>
 
-            {/* Client Hosting Section */}
+            {/* Client Hosting */}
             <section className="mt-8 rounded-2xl border border-gray-200 bg-white p-6">
               <h2 className="text-xl font-semibold text-gray-950">
                 My Hosting Services
