@@ -1,8 +1,10 @@
 "use client";
 
+type View = "admin" | "client";
+
 type ViewSwitcherProps = {
-  activeView: "admin" | "client";
-  onViewChange: (view: "admin" | "client") => void;
+  activeView: View;
+  onViewChange: (view: View) => void;
 };
 
 export default function ViewSwitcher({
@@ -10,14 +12,19 @@ export default function ViewSwitcher({
   onViewChange,
 }: ViewSwitcherProps) {
   return (
-    <div className="inline-flex rounded-xl bg-gray-200 p-1">
+    <div
+      className="inline-flex rounded-xl bg-[#E9EAEC] p-1"
+      role="group"
+      aria-label="Dashboard view"
+    >
       <button
         type="button"
         onClick={() => onViewChange("admin")}
-        className={`rounded-lg px-5 py-3 ${
+        aria-pressed={activeView === "admin"}
+        className={`rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${
           activeView === "admin"
-            ? "bg-white font-bold text-black shadow"
-            : "text-gray-500"
+            ? "bg-white text-gray-950 shadow-sm"
+            : "text-gray-500 hover:text-gray-900"
         }`}
       >
         Admin view
@@ -26,10 +33,11 @@ export default function ViewSwitcher({
       <button
         type="button"
         onClick={() => onViewChange("client")}
-        className={`rounded-lg px-5 py-3 ${
+        aria-pressed={activeView === "client"}
+        className={`rounded-lg px-5 py-3 text-sm font-semibold transition-colors ${
           activeView === "client"
-            ? "bg-white font-bold text-black shadow"
-            : "text-gray-500"
+            ? "bg-white text-gray-950 shadow-sm"
+            : "text-gray-500 hover:text-gray-900"
         }`}
       >
         Client view
