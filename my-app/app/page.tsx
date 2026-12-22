@@ -23,10 +23,24 @@ export default function AdminDashboard() {
       <main className="min-w-0 flex-1 p-6 lg:p-10">
         {/* Dashboard View Switcher */}
         <div className="mb-8">
-          <ViewSwitcher
-            activeView={activeView}
-            onViewChange={setActiveView}
-          />
+          
+          <div className="flex gap-3">
+  <button
+    type="button"
+    onClick={() => setActiveView("admin")}
+    className="rounded-lg bg-indigo-600 px-5 py-3 text-white"
+  >
+    Admin view
+  </button>
+
+  <button
+    type="button"
+    onClick={() => setActiveView("client")}
+    className="rounded-lg bg-green-600 px-5 py-3 text-white"
+  >
+    Client view
+  </button>
+</div>
 
           {/* Temporary test indicator */}
           <p className="mt-3 text-sm font-semibold text-indigo-600">
