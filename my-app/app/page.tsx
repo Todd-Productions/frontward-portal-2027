@@ -12,20 +12,33 @@ import RecentClients from "@/src/components/admin/recentclient";
 import ViewSwitcher from "./viewSwitcher";
 
 type DashboardView = "admin" | "client";
+type ClientSection =
+  | "overview"
+  | "subscriptions"
+  | "payment"
+  | "invoices"
+  | "support"
+  | "settings";
 
 export default function AdminDashboard() {
   const [activeView, setActiveView] =
     useState<DashboardView>("admin");
 
+    const [clientSection, setClientSection] =
+    useState<ClientSection>("overview");
+
   return (
     <div className="flex min-h-screen bg-[#F7F8FC]">
 
       {/* Sidebar changes based on selected view */}
-      {activeView === "admin" ? (
-        <AdminSidebar />
-      ) : (
-        <ClientSidebar />
-      )}
+{activeView === "admin" ? (
+  <AdminSidebar />
+) : (
+  <ClientSidebar
+    activeSection={clientSection}
+    onSectionChange={setClientSection}
+  />
+)}
 
       <main className="min-w-0 flex-1 p-6 lg:p-10">
 

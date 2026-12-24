@@ -1,17 +1,39 @@
-import Link from "next/link";
+"use client";
 
-export default function ClientSidebar() {
+type ClientSection =
+  | "overview"
+  | "subscriptions"
+  | "payment"
+  | "invoices"
+  | "support"
+  | "settings";
+
+type ClientSidebarProps = {
+  activeSection: ClientSection;
+  onSectionChange: (section: ClientSection) => void;
+};
+
+const menuItems: {
+  label: string;
+  section: ClientSection;
+}[] = [
+  { label: "Overview", section: "overview" },
+  { label: "Subscriptions", section: "subscriptions" },
+  { label: "Payment methods", section: "payment" },
+  { label: "Invoices", section: "invoices" },
+  { label: "Support", section: "support" },
+  { label: "Settings", section: "settings" },
+];
+
+export default function ClientSidebar({
+  activeSection,
+  onSectionChange,
+}: ClientSidebarProps) {
   return (
     <aside className="flex min-h-screen w-64 shrink-0 flex-col bg-[#151719] p-6 text-white">
 
       {/* Frontward Logo */}
-      <div className="mb-10 flex items-center gap-3">
-        <div className="flex items-end gap-1">
-          <span className="h-4 w-2 rounded-full bg-[#6366F1]" />
-          <span className="h-6 w-2 rounded-full bg-[#6366F1]" />
-          <span className="h-8 w-2 rounded-full bg-[#6366F1]" />
-        </div>
-
+      <div className="mb-10">
         <h1 className="text-3xl font-bold tracking-tight">
           frontward
         </h1>
@@ -24,8 +46,8 @@ export default function ClientSidebar() {
             NS
           </div>
 
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">
+          <div>
+            <p className="text-sm font-semibold">
               Northstar Studio
             </p>
 
@@ -33,47 +55,48 @@ export default function ClientSidebar() {
               Client account
             </p>
           </div>
-
-          <span className="text-gray-400">›</span>
         </div>
       </div>
 
-      {/* Workspace Navigation */}
+      {/* Navigation */}
       <nav className="flex-1">
         <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-gray-500">
           Workspace
         </p>
 
         <ul className="space-y-2">
-          <li className="rounded-lg border-l-2 border-[#6366F1] bg-[#2B2E32] px-4 py-3 font-medium">
-            Overview
-          </li>
-
-          <li className="rounded-lg px-4 py-3 text-gray-400">
-            Subscriptions
-          </li>
-
-          <li className="rounded-lg px-4 py-3 text-gray-400">
-            Payment methods
-          </li>
-
-          <li className="rounded-lg px-4 py-3 text-gray-400">
-            Invoices
-          </li>
-
-          <li className="rounded-lg px-4 py-3 text-gray-400">
-            Support
-          </li>
+          {menuItems.slice(0, 5).map((item) => (
+            <li key={item.section}>
+              <button
+                type="button"
+                onClick={() => onSectionChange(item.section)}
+                className={`w-full rounded-lg px-4 py-3 text-left transition ${
+                  activeSection === item.section
+                    ? "border-l-2 border-[#6366F1] bg-[#2B2E32] text-white"
+                    : "text-gray-400 hover:bg-[#2B2E32] hover:text-white"
+                }`}
+              >
+                {item.label}
+              </button>
+            </li>
+          ))}
         </ul>
 
-        {/* Manage Section */}
         <p className="mb-4 mt-12 px-3 text-xs font-semibold uppercase tracking-widest text-gray-500">
           Manage
         </p>
 
-        <div className="rounded-lg px-4 py-3 text-gray-400">
+        <button
+          type="button"
+          onClick={() => onSectionChange("settings")}
+          className={`w-full rounded-lg px-4 py-3 text-left transition ${
+            activeSection === "settings"
+              ? "border-l-2 border-[#6366F1] bg-[#2B2E32] text-white"
+              : "text-gray-400 hover:bg-[#2B2E32] hover:text-white"
+          }`}
+        >
           Settings
-        </div>
+        </button>
       </nav>
     </aside>
   );
